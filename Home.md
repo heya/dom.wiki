@@ -1,6 +1,6 @@
 # DOM
 
-`heya-dom` is used on browser to simplify DOM-related tasks, especially construction and modification of DOM.
+`heya-dom` is used on browser to simplify DOM-related tasks, especially construction, and modification of DOM.
 
 Following modules are provided:
 
