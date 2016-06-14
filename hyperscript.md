@@ -21,7 +21,7 @@ This example is similar to `vdom` example (see [build](build)).
 var h = hyperscript;
 
 var root = h('ul', {dataset: {sort: 'asc'}},
-  h('li', 'one'), h('li.x', 'two'), h('li', 'three));
+  h('li', 'one'), h('li.x', 'two'), h('li', 'three'));
 ```
 
 It produces the same DOM tree:
