@@ -86,12 +86,43 @@ If instead of a `parent` node, a document object is specified, it is used to cre
 
 The function returns a created text node.
 
+## `create.namespaces`
+
+A dictionary of namespaces, where a key is a prefix, and a value is a namespace URI. By default, following namespaces are defined:
+
+| prefix | URI                                  |
+|--------|--------------------------------------|
+| svg    | http://www.w3.org/2000/svg           |
+| xlink  | http://www.w3.org/1999/xlink         |
+| ev     | http://www.w3.org/2001/xml-events    |
+| xml    | http://www.w3.org/XML/1998/namespace |
+
 ## `create.allKeys(object)`
 
 This function collects all enumerable keys (own and inherited), and returns them as an array. It is used in all relevant functions of `create` for enumerating over dictionary objects. It means that dictionary objects are not required to be shallow.
 
-# `create(tag, attributes, parent, ns, options)`
+# `create()`
 
-`create()` creates a node from `tag`, sets `attributes` (and properties, and styles), if it is not falsy, attaches to `parent`, if not falsy, using namespace prefix `ns`, if specified, with optional `options`.
+`create(tag, attributes, parent, ns, options)` creates a node from `tag`, sets `attributes` (and properties, and styles), if it is not falsy, attaches to `parent`, if not falsy, using namespace prefix `ns`, if specified, with optional `options`.
 
-`attributes` should be suitable for `create.setAttrs()`. `parent` can be a node, or a document just like in `create.text()`. 
+`attributes` should be suitable for `create.setAttrs()`. `parent` can be a node, or a document just like in `create.text()`. `ns` should be a prefix from `create.namespaces`. `tag`, and `options` are described below.
+
+The function returns a created DOM node.
+
+## `tag`
+
+`tag` can be a simple tag name like `'div'` or `'span'`. But it can specified a namespace, CSS classes, and, or an id using a following format: `'(ns:)?tag(#id)*(.class)*'`, where `'ns'` is a namespace prefix similar to `ns`. After tag any number of ids and CSS class definitions can follow in any order.
+
+If a tag part is not specified, but id and/or CSS classes are present, `'div'` is assumed.
+
+Examples: `'svg:path'`, `'span#abc.red.black-frame'`, `'.blue'`.
+
+## `options`
+
+This dictionary object defines optional properties.
+
+At the moment `create()` understands only one option:
+
+* `document` &mdash; a document to use for creating DOM nodes. If `parent` is specified (as a node, or a document), it supersedes `options.document`.
+
+`options` is passed as is to `create.setAttrs()`.
